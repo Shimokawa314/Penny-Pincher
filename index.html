@@ -542,6 +542,10 @@
     background:#fff;
     color:var(--ink);
   }
+  .month-nav{ display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .month-nav button{ width:42px; height:42px; border-radius:50%; border:none; background:var(--kraft-dark); color:var(--brass); font-size:22px; font-weight:700; padding:0; flex:0 0 auto; }
+  .month-nav button:disabled{ opacity:0.3; }
+  .month-nav select{ flex:1; height:42px; border-radius:999px; border:none; background:var(--kraft-dark); color:var(--ink); font-size:16px; font-weight:700; text-align:center; text-align-last:center; padding:0 14px; -webkit-appearance:none; appearance:none; }
   .segmented{
     display:flex;
     background:var(--bg-2);
@@ -825,9 +829,10 @@
 
     <section class="view" id="view-analysis">
       <div class="analysis-view" id="analysisView">
-        <div class="segmented" id="periodSwitch">
-          <button data-period="month" class="active">今月</button>
-          <button data-period="lastMonth">先月</button>
+        <div class="month-nav">
+          <button type="button" id="anaPrev" aria-label="前の月">‹</button>
+          <select id="anaMonthSel" aria-label="年月"></select>
+          <button type="button" id="anaNext" aria-label="次の月">›</button>
         </div>
         <label class="check-row">
           <input type="checkbox" id="totalToggle">
@@ -1339,6 +1344,10 @@
     });
   }
   function defaultSourceFor(method){
+    if(method === "cash"){
+      const w = (paySources.cash || []).find(x => x.name === "財布");
+      if(w) return w.id;
+    }
     const id = lastPaySource[method];
     return (paySources[method] || []).some(x => x.id === id) ? id : null;
   }
@@ -3022,57 +3031,61 @@
   });
 
   /* ---------- 分析画面 ---------- */
-  const periodSwitch = document.getElementById("periodSwitch");
   const analysisBody = document.getElementById("analysisBody");
   const totalToggle = document.getElementById("totalToggle");
-  let currentPeriod = "month";
+  const anaSel = document.getElementById("anaMonthSel");
+  const anaPrev = document.getElementById("anaPrev");
+  const anaNext = document.getElementById("anaNext");
+  let anaKey = null; // y*12+m
   let showTotal = false;
 
-  periodSwitch.querySelectorAll("button").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      currentPeriod = btn.dataset.period;
-      periodSwitch.querySelectorAll("button").forEach(b=> b.classList.toggle("active", b === btn));
-      renderAnalysisView();
-    });
-  });
+  function monthKeyOf(ts){ const d = new Date(ts); return d.getFullYear() * 12 + d.getMonth(); }
+  function nowKey(){ return monthKeyOf(Date.now()); }
+  function analysisMonthKeys(){
+    const cur = nowKey();
+    let min = cur;
+    entries.forEach(e=>{ const k = monthKeyOf(e.ts); if(k < min) min = k; });
+    const arr = [];
+    for(let k = cur; k >= min; k--) arr.push(k);
+    return arr;
+  }
+  function keyLabel(k){ return Math.floor(k / 12) + "年" + (k % 12 + 1) + "月"; }
+  function syncMonthNav(){
+    const keys = analysisMonthKeys();
+    if(anaKey === null || anaKey > nowKey()) anaKey = nowKey();
+    if(anaKey < keys[keys.length - 1]) anaKey = keys[keys.length - 1];
+    anaSel.innerHTML = keys.map(k => '<option value="' + k + '"' + (k === anaKey ? ' selected' : '') + '>' + keyLabel(k) + (k === nowKey() ? '（今月）' : '') + '</option>').join('');
+    anaPrev.disabled = anaKey <= keys[keys.length - 1];
+    anaNext.disabled = anaKey >= keys[0];
+  }
+  anaSel.addEventListener("change", ()=>{ anaKey = Number(anaSel.value); renderAnalysisView(); });
+  anaPrev.addEventListener("click", ()=>{ anaKey--; renderAnalysisView(); });
+  anaNext.addEventListener("click", ()=>{ anaKey++; renderAnalysisView(); });
   totalToggle.addEventListener("change", ()=>{
     showTotal = totalToggle.checked;
     renderAnalysisView();
   });
 
-  function getPeriodEntries(period){
-    const now = new Date();
-    if(period === "month"){
-      return entries.filter(e=>{
-        const d = new Date(e.ts);
-        return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
-      });
-    }
-    const y = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
-    const m = now.getMonth() === 0 ? 11 : now.getMonth() - 1;
-    return entries.filter(e=>{
-      const d = new Date(e.ts);
-      return d.getFullYear() === y && d.getMonth() === m;
-    });
+  function isCurrentAnaMonth(){ return anaKey === nowKey(); }
+  function getPeriodEntries(){
+    return entries.filter(e => monthKeyOf(e.ts) === anaKey);
   }
-
-  function getDayDivisor(period){
-    const now = new Date();
-    if(period === "month") return now.getDate();
-    const y = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
-    const m = now.getMonth() === 0 ? 11 : now.getMonth() - 1;
+  function getDayDivisor(){
+    if(isCurrentAnaMonth()) return new Date().getDate();
+    const y = Math.floor(anaKey / 12), m = anaKey % 12;
     return new Date(y, m + 1, 0).getDate();
   }
 
   function renderAnalysisView(){
-    const periodEntries = getPeriodEntries(currentPeriod).filter(isRealExpense).filter(e => showTotal || isLivingEntry(e));
+    syncMonthNav();
+    const periodEntries = getPeriodEntries().filter(isRealExpense).filter(e => showTotal || isLivingEntry(e));
     const total = periodEntries.reduce((s,e)=> s + e.amount, 0);
-    const divisor = getDayDivisor(currentPeriod);
+    const divisor = getDayDivisor();
     const dailyAvg = divisor > 0 ? Math.round(total / divisor) : 0;
     const totalLabel = showTotal ? "総額" : "生活費 合計";
 
     let prevAvgHtml = '';
-    if(currentPeriod === "month"){
+    if(isCurrentAnaMonth()){
       const nowD = new Date();
       const prevDays = nowD.getDate() - 1;
       if(prevDays > 0){
@@ -3088,7 +3101,7 @@
       '<div class="stat-card"><span class="label">' + totalLabel + '</span><span class="num">' + formatYen(total) + '</span></div>' +
       '<div class="stat-card"><span class="label">1日平均</span><span class="num">' + formatYen(dailyAvg) + '</span>' + prevAvgHtml + '</div>' +
       '</div>';
-    const periodAll = getPeriodEntries(currentPeriod);
+    const periodAll = getPeriodEntries();
     const incomeTotal = periodAll.filter(e => e.kind === "income").reduce((s,e)=> s + e.amount, 0);
     if(incomeTotal > 0){
       const expAllTotal = periodAll.filter(isRealExpense).reduce((s,e)=> s + e.amount, 0);
