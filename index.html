@@ -48,45 +48,61 @@
     display:flex;
     flex-direction:column;
     padding-top:calc(var(--safe-t) + 10px);
-    padding-bottom:calc(var(--safe-b));
+    padding-bottom:calc(var(--safe-b) + 58px);
   }
 
   /* header / tabs */
   header{
-    padding:2px 20px 14px;
+    padding:2px 20px 6px;
   }
   .brand{
     font-size:13px;
     letter-spacing:0.14em;
     color:var(--brass);
-    margin:0 0 10px;
+    margin:0;
     font-weight:600;
   }
   .tabs{
+    position:fixed;
+    left:0; right:0; bottom:0;
+    margin:0 auto;
+    max-width:480px;
     display:flex;
-    gap:0;
-    border-bottom:1px solid rgba(180,151,214,0.35);
+    background:rgba(253,243,247,0.94);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    border-top:1px solid rgba(180,151,214,0.35);
+    padding-bottom:var(--safe-b);
+    z-index:40;
   }
   .tab{
     flex:1;
-    text-align:center;
-    padding:10px 0 12px;
-    font-size:15px;
-    font-weight:600;
-    color:rgba(91,71,87,0.4);
+    height:54px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:rgba(91,71,87,0.38);
     background:none;
     border:none;
     position:relative;
     cursor:pointer;
   }
-  .tab.active{ color:var(--ink); }
+  .tab svg{
+    width:26px; height:26px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  .tab.active{ color:var(--shu-dark); }
   .tab.active::after{
     content:"";
     position:absolute;
-    left:30%; right:30%; bottom:-1px;
+    left:32%; right:32%; top:-1px;
     height:2px;
-    background:var(--brass);
-    border-radius:2px;
+    background:var(--shu);
+    border-radius:0 0 2px 2px;
   }
 
   main{ flex:1; display:flex; flex-direction:column; min-height:0; }
@@ -326,6 +342,15 @@
   .genre-dot{ width:9px; height:9px; border-radius:50%; flex:0 0 auto; }
   .entry-genre{ font-size:12px; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .entry-time{ font-size:13px; color:var(--ink-soft); }
+  .entry-advance .entry-amount{ color:var(--ink-soft); }
+  .settle-list{ max-height:34vh; overflow-y:auto; margin-bottom:12px; }
+  .settle-row{ display:flex; align-items:center; gap:10px; padding:8px 4px; border-bottom:1px solid var(--kraft-line); font-size:13px; color:var(--ink); }
+  .settle-row input{ width:18px; height:18px; flex:0 0 auto; accent-color:var(--shu); }
+  .settle-row .s-main{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .settle-row .s-amt{ font-variant-numeric:tabular-nums; font-weight:700; }
+  .entry-income .entry-amount{ color:#3F9C85; }
+  .entry-transfer .entry-amount{ color:var(--brass); }
+  .income-line{ text-align:right; font-size:12px; color:#3F9C85; font-weight:600; margin:-8px 4px 12px; font-variant-numeric:tabular-nums; }
   .entry-amount{ font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--shu); }
 
   .record-header{
@@ -421,6 +446,102 @@
 
   /* ---------- 分析タブ ---------- */
   .analysis-view{ padding:14px 16px 24px; overflow-y:auto; }
+  .wallet-section-title{ font-size:13px; color:var(--brass); font-weight:600; margin:4px 0 8px 2px; display:flex; justify-content:space-between; }
+  .wallet-card{
+    background:var(--kraft);
+    border:1px solid var(--kraft-line);
+    border-radius:16px;
+    padding:12px 14px;
+    margin-bottom:10px;
+  }
+  #advanceCard{ cursor:pointer; }
+  #advanceCard:active{ background:var(--kraft-dark); }
+  .src-meta{
+    display:block;
+    background:none; border:none;
+    padding:0 0 8px 2px;
+    font-size:12px;
+    font-weight:600;
+    color:var(--brass);
+    text-align:left;
+  }
+  .wallet-card .w-head{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .wallet-card .w-name{ font-size:14px; font-weight:600; color:var(--ink); }
+  .wallet-card .w-num{ font-size:21px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--ink); }
+  .wallet-card .w-num.neg{ color:var(--shu-dark); }
+  .wallet-card .w-sub{ font-size:11px; color:rgba(91,71,87,0.55); margin-top:4px; }
+  .wallet-card .w-line{ display:flex; justify-content:space-between; font-size:12px; color:rgba(91,71,87,0.7); margin-top:6px; font-variant-numeric:tabular-nums; }
+  .wallet-card .w-line.next{ font-size:14px; font-weight:700; color:var(--ink); }
+  .setting-row{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-align:left;
+    background:var(--kraft);
+    border:1px solid var(--kraft-line);
+    border-radius:16px;
+    padding:14px 14px;
+    margin-bottom:10px;
+    color:var(--ink);
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .setting-row:active{ background:var(--kraft-dark); }
+  .setting-row .s-title{ flex:1; min-width:0; }
+  .setting-row .s-sub{ font-size:12px; font-weight:400; color:var(--ink-soft); white-space:nowrap; }
+  .entry-unchecked{ box-shadow:inset 0 0 0 1px #F0C987; }
+  .chk-btn{
+    width:22px; height:22px;
+    border-radius:50%;
+    border:2px solid #E8B04B;
+    background:#fff;
+    padding:0;
+    flex:0 0 auto;
+  }
+  .chk-btn:active{ background:#F9E3B8; }
+  .chk-badge{ font-size:11px; font-weight:700; color:#B7791F; background:#FBEBC8; border-radius:999px; padding:3px 9px; white-space:nowrap; }
+  .chk-badge.ok{ color:#3F9C85; background:#DDF3EC; }
+  .chk-card{ cursor:pointer; }
+  .chk-card:active{ background:var(--kraft-dark); }
+  .chk-group-head{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin:12px 0 2px; font-size:12px; font-weight:700; color:var(--brass); }
+  .chk-group-head .g-sum{ font-weight:600; color:rgba(91,71,87,0.6); font-variant-numeric:tabular-nums; }
+  .chk-all{ background:none; border:1px solid var(--brass); color:var(--brass); border-radius:999px; font-size:11px; font-weight:700; padding:3px 10px; }
+  .toast{
+    position:fixed;
+    left:50%; transform:translateX(-50%);
+    bottom:calc(var(--safe-b) + 74px);
+    max-width:86%;
+    background:rgba(91,71,87,0.92);
+    color:#fff;
+    font-size:13px;
+    padding:10px 16px;
+    border-radius:14px;
+    z-index:60;
+    text-align:center;
+    line-height:1.5;
+  }
+  .tab.alert::before{
+    content:"";
+    position:absolute;
+    top:10px; left:calc(50% + 10px);
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--shu);
+  }
+  .setting-row .s-sub.warn{ color:var(--shu-dark); font-weight:600; }
+  .setting-row .s-chev{ color:var(--brass); font-size:18px; }
+  .wallet-empty{ font-size:13px; color:var(--ink-soft); padding:6px 2px 14px; }
+  .field select{
+    width:100%;
+    font-size:17px;
+    padding:10px 12px;
+    border:1px solid var(--kraft-line);
+    border-radius:12px;
+    background:#fff;
+    color:var(--ink);
+  }
   .segmented{
     display:flex;
     background:var(--bg-2);
@@ -466,6 +587,7 @@
   }
   .stat-card .label{ display:block; font-size:12px; color:rgba(91,71,87,0.6); margin-bottom:4px; }
   .stat-card .num{ font-size:21px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--ink); }
+  .stat-card .sub{ display:block; font-size:11px; color:rgba(91,71,87,0.55); margin-top:3px; font-variant-numeric:tabular-nums; }
   .cat-section-title{ font-size:13px; color:var(--brass); font-weight:600; margin:0 0 10px 2px; }
 
   .pie-outer{
@@ -546,6 +668,8 @@
     color:var(--ink);
     border-radius:26px 26px 0 0;
     padding:20px 20px calc(20px + var(--safe-b));
+    max-height:92vh;
+    overflow-y:auto;
   }
   .modal h3{ margin:0 0 16px; font-size:16px; color:var(--ink); }
   .confirm-amount{
@@ -594,6 +718,7 @@
     border:none;
   }
   .btn-cancel{ background:var(--kraft-dark); color:var(--ink); }
+  .modal-actions button.btn-icon{ flex:0 0 48px; padding-left:0; padding-right:0; }
   .btn-delete{ background:none; color:var(--shu); border:1px solid var(--shu) !important; }
   .btn-save{ background:var(--shu); color:var(--paper-text); }
 </style>
@@ -602,22 +727,20 @@
 <div id="app">
   <header>
     <p class="brand">Penny Pincher</p>
-    <div class="tabs">
-      <button class="tab active" data-view="input">入力</button>
-      <button class="tab" data-view="record">記録</button>
-      <button class="tab" data-view="analysis">分析</button>
-    </div>
   </header>
 
   <main>
     <!-- 入力画面 -->
     <section class="view active" id="view-input">
-      <div class="travel-bar">
-        <label class="travel-switch">
-          <span>🌏 海外旅行モード</span>
-          <input type="checkbox" id="travelModeToggle">
-        </label>
-        <button class="link-btn" id="travelSettingsBtn" style="display:none;">レート設定</button>
+      <div class="travel-bar" id="travelBar" style="display:none;">
+        <span id="travelBarText" style="font-size:13px; font-weight:600; color:var(--ink);">🌏 海外旅行モード</span>
+        <button class="link-btn" id="travelSettingsBtn">レート設定</button>
+      </div>
+
+      <div class="segmented" id="inputModeSwitch" style="margin:8px 16px 0;">
+        <button data-mode="expense" class="active">支出</button>
+        <button data-mode="income">収入</button>
+        <button data-mode="transfer">移動</button>
       </div>
 
       <div class="paper">
@@ -656,12 +779,50 @@
           <button data-mode="living" class="active">生活費</button>
           <button data-mode="total">総額</button>
         </div>
-        <button class="link-btn" id="manageGenresBtn">ジャンルを管理</button>
       </div>
       <div class="record-view" id="recordView"></div>
     </section>
 
     <!-- 分析画面 -->
+    <section class="view" id="view-settings">
+      <div class="analysis-view">
+        <p class="wallet-section-title"><span>項目の管理</span></p>
+        <button type="button" class="setting-row" id="setGenres">
+          <span class="s-title">ジャンル</span><span class="s-sub" id="setGenresSub"></span><span class="s-chev">›</span>
+        </button>
+        <button type="button" class="setting-row" id="setSources">
+          <span class="s-title">ウォレット</span><span class="s-sub" id="setSourcesSub"></span><span class="s-chev">›</span>
+        </button>
+        <p class="wallet-section-title" style="margin-top:18px;"><span>海外旅行</span></p>
+        <label class="setting-row travel-switch">
+          <span class="s-title">🌏 海外旅行モード</span>
+          <input type="checkbox" id="travelModeToggle">
+        </label>
+        <button type="button" class="setting-row" id="setTravel">
+          <span class="s-title">通貨・為替レート</span><span class="s-sub" id="setTravelSub"></span><span class="s-chev">›</span>
+        </button>
+        <p class="wallet-section-title" style="margin-top:18px;"><span>データ</span></p>
+        <button type="button" class="setting-row" id="setExport">
+          <span class="s-title">バックアップを書き出す</span><span class="s-sub" id="setExportSub"></span><span class="s-chev">›</span>
+        </button>
+        <button type="button" class="setting-row" id="setCopy">
+          <span class="s-title">バックアップをコピー</span><span class="s-chev">›</span>
+        </button>
+        <button type="button" class="setting-row" id="setImport">
+          <span class="s-title">ファイルから読み込む</span><span class="s-chev">›</span>
+        </button>
+        <button type="button" class="setting-row" id="setImportClip">
+          <span class="s-title">コピーしたデータから読み込む</span><span class="s-chev">›</span>
+        </button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none;">
+        <p class="wallet-empty" style="margin-top:14px;">現金の残高とカードの締め日・引落日は、ウォレットの管理で各項目の下の行をタップして設定します。</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-wallet">
+      <div class="analysis-view" id="walletView"></div>
+    </section>
+
     <section class="view" id="view-analysis">
       <div class="analysis-view" id="analysisView">
         <div class="segmented" id="periodSwitch">
@@ -676,6 +837,13 @@
       </div>
     </section>
   </main>
+  <nav class="tabs">
+    <button class="tab active" data-view="input" aria-label="入力" title="入力"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="6" cy="6" r="1.5"/><circle cx="12" cy="6" r="1.5"/><circle cx="18" cy="6" r="1.5"/><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/><circle cx="6" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></g></svg></button>
+    <button class="tab" data-view="record" aria-label="記録" title="記録"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6H20M9.5 12H20M9.5 18H20"/><circle cx="4.8" cy="6" r="0.9" fill="currentColor"/><circle cx="4.8" cy="12" r="0.9" fill="currentColor"/><circle cx="4.8" cy="18" r="0.9" fill="currentColor"/></svg></button>
+    <button class="tab" data-view="analysis" aria-label="分析" title="分析"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/></svg></button>
+    <button class="tab" data-view="wallet" aria-label="ウォレット" title="ウォレット"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5A2.5 2.5 0 0 1 6 6h11.5v2.5"/><rect x="3.5" y="8" width="17" height="11.5" rx="2.5"/><circle cx="16.3" cy="13.8" r="1.1" fill="currentColor"/></svg></button>
+    <button class="tab" data-view="settings" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></button>
+  </nav>
 </div>
 
 <!-- 編集モーダル -->
@@ -686,7 +854,8 @@
       <label>金額（円）</label>
       <input type="number" id="editAmount" inputmode="numeric">
     </div>
-    <div class="field">
+    <div id="editExpenseFields">
+    <div class="field" id="editTypeField">
       <label>区分</label>
       <div class="chip-row" id="editTypeChips"></div>
     </div>
@@ -702,6 +871,43 @@
     <div class="field" id="editPaymentField">
       <label>支払い方法</label>
       <div class="chip-row" id="editPaymentChips"></div>
+    </div>
+    <div class="field" id="editSourceField" style="display:none;">
+      <label>出金元</label>
+      <div class="chip-row" id="editSourceChips"></div>
+    </div>
+    <div class="field" id="editAdvanceField">
+      <label>立替（会社の経費など）</label>
+      <div class="chip-row"><button type="button" class="chip" id="editAdvanceChip">立替にする</button></div>
+    </div>
+    <div class="field" id="editAdvanceDescField" style="display:none;">
+      <label>立替の内容</label>
+      <input type="text" id="editAdvanceDesc" placeholder="例: 出張のタクシー代">
+    </div>
+    <div class="field" id="editCheckField" style="display:none;">
+      <label>カード明細</label>
+      <div class="chip-row"><button type="button" class="chip" id="editCheckChip">明細と照合済み</button></div>
+    </div>
+    </div>
+    <div id="editIncomeFields" style="display:none;">
+      <div class="field">
+        <label>入金先</label>
+        <div class="chip-row" id="editIncomeSrcChips"></div>
+      </div>
+      <div class="field">
+        <label>内容</label>
+        <input type="text" id="editIncomeDesc" placeholder="例: 給料">
+      </div>
+    </div>
+    <div id="editTransferFields" style="display:none;">
+      <div class="field">
+        <label>移動元</label>
+        <div class="chip-row" id="editFromChips"></div>
+      </div>
+      <div class="field">
+        <label>移動先</label>
+        <div class="chip-row" id="editToChips"></div>
+      </div>
     </div>
     <div class="field">
       <label>日時</label>
@@ -723,9 +929,22 @@
       <span class="yen-mark">¥</span><span id="confirmAmountDisplay">0</span>
     </div>
     <p class="fx-note" id="confirmFxNote" style="display:none;"></p>
+    <div id="confirmExpenseFields">
     <div class="field" id="confirmPaymentField">
       <label>支払い方法</label>
       <div class="chip-row" id="confirmPaymentChips"></div>
+    </div>
+    <div class="field" id="confirmSourceField" style="display:none;">
+      <label>出金元</label>
+      <div class="chip-row" id="confirmSourceChips"></div>
+    </div>
+    <div class="field" id="confirmAdvanceField">
+      <label>立替（会社の経費など）</label>
+      <div class="chip-row"><button type="button" class="chip" id="confirmAdvanceChip">立替にする</button></div>
+    </div>
+    <div class="field" id="confirmAdvanceDescField" style="display:none;">
+      <label>立替の内容</label>
+      <input type="text" id="confirmAdvanceDesc" placeholder="例: 出張のタクシー代">
     </div>
     <div class="field" id="confirmGenreField">
       <label>ジャンル</label>
@@ -736,11 +955,38 @@
       <input type="text" id="confirmOtherDescInput" placeholder="例: 家賃">
       <div class="swatches" id="confirmOtherSwatches" style="margin-top:10px;"></div>
     </div>
-    <div class="field">
+    <div class="field" id="confirmTypeField">
       <label>区分</label>
       <div class="chip-row" id="confirmTypeChips"></div>
     </div>
+    </div>
+    <div id="confirmIncomeFields" style="display:none;">
+      <div class="field">
+        <label>入金先</label>
+        <div class="chip-row" id="confirmIncomeSrcChips"></div>
+      </div>
+      <div class="field">
+        <label>内容</label>
+        <input type="text" id="confirmIncomeDesc" placeholder="例: 給料">
+      </div>
+    </div>
+    <div id="confirmTransferFields" style="display:none;">
+      <div class="field">
+        <label>移動元</label>
+        <div class="chip-row" id="confirmFromChips"></div>
+      </div>
+      <div class="field">
+        <label>移動先</label>
+        <div class="chip-row" id="confirmToChips"></div>
+      </div>
+      <p id="confirmTransferNote" style="display:none; font-size:12px; color:var(--shu-dark); margin:-6px 0 10px;"></p>
+    </div>
+    <div class="field" id="confirmDatetimeField" style="display:none;">
+      <label>日時</label>
+      <input type="datetime-local" id="confirmDatetime">
+    </div>
     <div class="modal-actions">
+      <button type="button" class="btn-cancel btn-icon" id="confirmDateBtn" aria-label="日時を変更">📅</button>
       <button class="btn-cancel" id="confirmCancelBtn">キャンセル</button>
       <button class="btn-save" id="confirmSaveBtn">保存</button>
     </div>
@@ -801,6 +1047,88 @@
   </div>
 </div>
 
+<!-- 支払い元管理モーダル -->
+<div class="overlay" id="sourceOverlay">
+  <div class="modal">
+    <h3>ウォレットを管理</h3>
+    <div class="segmented" id="sourceModalTabs" style="margin-bottom:14px;">
+      <button data-type="cash" class="active">現金</button>
+      <button data-type="card">カード</button>
+    </div>
+    <div id="sourceList"></div>
+    <div class="genre-add-row">
+      <input type="text" id="newSourceName" placeholder="例: 財布" style="width:100%; font-size:15px; padding:9px 10px; border:1px solid var(--kraft-line); border-radius:12px; background:#fff; color:var(--ink);">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="closeSourceBtn" style="flex:1;">閉じる</button>
+      <button class="btn-save" id="addSourceBtn" style="flex:1;">追加</button>
+    </div>
+  </div>
+</div>
+
+<!-- 支払い元 設定モーダル（残高／締め日・引落日） -->
+<div class="overlay" id="srcEditOverlay">
+  <div class="modal">
+    <h3 id="srcEditTitle"></h3>
+    <div id="srcEditCashField">
+      <div class="field">
+        <label>現在の残高（円）</label>
+        <input type="number" inputmode="numeric" id="srcEditBalance" placeholder="例: 30000">
+      </div>
+    </div>
+    <div id="srcEditCardField">
+      <div class="field"><label>締め日</label><select id="srcEditClose"></select></div>
+      <div class="field"><label>引落月</label>
+        <select id="srcEditOffset"><option value="1">翌月</option><option value="2">翌々月</option></select>
+      </div>
+      <div class="field"><label>引落日</label><select id="srcEditPayDay"></select></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="srcEditCancelBtn">キャンセル</button>
+      <button class="btn-save" id="srcEditSaveBtn">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 立替の精算モーダル -->
+<div class="overlay" id="settleOverlay">
+  <div class="modal">
+    <h3>立替を精算</h3>
+    <div class="settle-list" id="settleList"></div>
+    <div class="field">
+      <label>受け取った金額（円）</label>
+      <input type="number" inputmode="numeric" id="settleAmount">
+    </div>
+    <div class="field">
+      <label>入金先</label>
+      <div class="chip-row" id="settleToChips"></div>
+    </div>
+    <div class="field">
+      <label>日時</label>
+      <input type="datetime-local" id="settleDatetime">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="settleCancelBtn">キャンセル</button>
+      <button class="btn-save" id="settleSaveBtn">精算する</button>
+    </div>
+  </div>
+</div>
+
+<!-- カード明細チェックモーダル -->
+<div class="overlay" id="chkOverlay">
+  <div class="modal">
+    <h3 id="chkTitle"></h3>
+    <div class="chip-row" style="margin-bottom:6px;">
+      <button type="button" class="chip selected" id="chkFilterUnchecked">未確認あり</button>
+      <button type="button" class="chip" id="chkFilterAll">すべて</button>
+    </div>
+    <div class="settle-list" id="chkList" style="max-height:50vh;"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="chkCloseBtn" style="flex:1;">閉じる</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -847,6 +1175,15 @@
   let pendingAmount = 0;
   let confirmSelectedGenreId = null;
   let confirmSelectedPayment = "cash";
+  let confirmSelectedSource = null;
+  let editingSelectedSource = null;
+  let confirmKind = "expense";
+  let confirmAdvance = false;
+  let editingAdvance = false;
+  let editingChecked = false;
+  let confirmIncomeTo = null, confirmFrom = null, confirmTo = null;
+  let editingKind = "expense";
+  let editIncomeTo = null, editFrom = null, editTo = null;
   let confirmSelectedType = "living";
   let confirmOtherDesc = "";
   let confirmOtherColor = OTHER_COLOR_PALETTE[0];
@@ -909,6 +1246,10 @@
   }
   loadTravelHistory();
 
+  const LAST_EXPORT_KEY = "kakeibo_last_export_v1";
+  let lastExportTs = 0;
+  try{ lastExportTs = Number(localStorage.getItem(LAST_EXPORT_KEY)) || 0; }catch(e){}
+
   function genreArrayFor(type){ return type === "other" ? otherGenres : livingGenres; }
   function genreKeyFor(type){ return type === "other" ? OTHER_GENRE_KEY : GENRE_KEY; }
   function setGenreArrayFor(type, arr){
@@ -931,6 +1272,81 @@
   function genId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
   function getGenre(id){
     return livingGenres.find(g => g.id === id) || otherGenres.find(g => g.id === id) || null;
+  }
+
+  /* ---------- 支払い元（財布・銀行・カード） ---------- */
+  const SOURCES_KEY = "kakeibo_pay_sources_v1";
+  function loadPaySources(){
+    try{
+      const raw = localStorage.getItem(SOURCES_KEY);
+      if(raw){
+        const o = JSON.parse(raw);
+        return { cash: Array.isArray(o.cash) ? o.cash : [], card: Array.isArray(o.card) ? o.card : [] };
+      }
+    }catch(e){}
+    return { cash: [], card: [] };
+  }
+  let paySources = loadPaySources();
+  function savePaySources(){
+    try{ localStorage.setItem(SOURCES_KEY, JSON.stringify(paySources)); }
+    catch(e){ console.error("支払い元の保存に失敗しました", e); }
+  }
+  function getSource(id){
+    return paySources.cash.find(x => x.id === id) || paySources.card.find(x => x.id === id) || null;
+  }
+  function paymentText(e){
+    const base = e.paymentMethod ? paymentLabel(e.paymentMethod) : "";
+    if(!base || !e.paymentSourceId) return base;
+    const src = getSource(e.paymentSourceId);
+    const name = src ? src.name : (e.paymentSourceName || "");
+    return name ? base + "（" + name + "）" : base;
+  }
+  function entryKind(e){ return e.kind || "expense"; }
+  function isExpense(e){ return entryKind(e) === "expense"; }
+  function isRealExpense(e){ return isExpense(e) && !e.advance; }
+  function detachFromSettlement(e){
+    const st = entries.find(x => x.id === e.advanceSettledBy);
+    if(st && st.itemIds) st.itemIds = st.itemIds.filter(i => i !== e.id);
+    delete e.advanceSettledBy;
+  }
+  function removeEntryById(id){
+    const e = entries.find(x => x.id === id);
+    if(!e) return;
+    if(e.kind === "reimburse"){
+      entries.forEach(x=>{ if(x.advanceSettledBy === id) delete x.advanceSettledBy; });
+    } else if(e.advanceSettledBy){
+      detachFromSettlement(e);
+    }
+    entries = entries.filter(x => x.id !== id);
+  }
+  function srcLabel(id, snap){
+    const x = id ? getSource(id) : null;
+    return x ? x.name : (snap || "");
+  }
+  let lastPaySource = { cash: null, card: null };
+  let lastIncomeTo = null;
+  let lastTransfer = { from: null, to: null };
+  function buildPlainSourceChips(list, selectedId){
+    return list.map(x =>
+      '<button type="button" class="chip' + (selectedId === x.id ? ' selected' : '') + '" data-source="' + x.id + '">' + escapeHtml(x.name) + '</button>'
+    ).join('');
+  }
+  function renderPickChips(elId, list, selected, withNone, onPick){
+    const el = document.getElementById(elId);
+    el.innerHTML = withNone ? buildSourceChipsHtml(list, selected) : buildPlainSourceChips(list, selected);
+    el.querySelectorAll(".chip[data-source]").forEach(ch=>{
+      ch.addEventListener("click", ()=> onPick(ch.dataset.source || null));
+    });
+  }
+  function defaultSourceFor(method){
+    const id = lastPaySource[method];
+    return (paySources[method] || []).some(x => x.id === id) ? id : null;
+  }
+  function buildSourceChipsHtml(list, selectedId){
+    return '<button type="button" class="chip muted' + (selectedId ? '' : ' selected') + '" data-source="">指定なし</button>' +
+      list.map(x =>
+        '<button type="button" class="chip' + (selectedId === x.id ? ' selected' : '') + '" data-source="' + x.id + '">' + escapeHtml(x.name) + '</button>'
+      ).join('');
   }
 
   function loadEntries(){
@@ -973,6 +1389,8 @@
       tab.classList.add("active");
       document.getElementById("view-" + tab.dataset.view).classList.add("active");
       if(tab.dataset.view === "record") renderRecordView();
+      if(tab.dataset.view === "wallet") renderWalletView();
+      if(tab.dataset.view === "settings") renderSettingsView();
       if(tab.dataset.view === "analysis") renderAnalysisView();
     });
   });
@@ -997,6 +1415,21 @@
       }
       renderAmount();
     });
+  });
+
+  let inputMode = "expense";
+  const MODE_LABELS = { expense:"金額", income:"収入金額", transfer:"移動金額" };
+  function refreshAmountLabel(){
+    const base = MODE_LABELS[inputMode];
+    document.getElementById("mainAmountLabel").textContent = travelActive ? base + "（" + (travelCurrency || "外貨") + "）" : base;
+  }
+  function setInputMode(m){
+    inputMode = m;
+    document.querySelectorAll("#inputModeSwitch button").forEach(b=> b.classList.toggle("active", b.dataset.mode === m));
+    refreshAmountLabel();
+  }
+  document.querySelectorAll("#inputModeSwitch button").forEach(b=>{
+    b.addEventListener("click", ()=> setInputMode(b.dataset.mode));
   });
 
   function renderAmount(){
@@ -1033,10 +1466,32 @@
     confirmSelectedType = "living";
     confirmSelectedGenreId = livingGenres.some(g => g.id === lastGenreId) ? lastGenreId : null;
     confirmSelectedPayment = lastPaymentMethod;
+    confirmSelectedSource = defaultSourceFor(confirmSelectedPayment);
     confirmOtherDesc = lastOtherDesc;
     confirmOtherColor = lastOtherColor;
+    confirmKind = inputMode;
+    document.getElementById("confirmExpenseFields").style.display = confirmKind === "expense" ? "" : "none";
+    document.getElementById("confirmIncomeFields").style.display = confirmKind === "income" ? "" : "none";
+    document.getElementById("confirmTransferFields").style.display = confirmKind === "transfer" ? "" : "none";
+    document.getElementById("confirmTransferNote").style.display = "none";
+    if(confirmKind === "income"){
+      confirmIncomeTo = paySources.cash.some(x => x.id === lastIncomeTo) ? lastIncomeTo : null;
+      document.getElementById("confirmIncomeDesc").value = "";
+      renderConfirmIncome();
+    }
+    if(confirmKind === "transfer"){
+      confirmFrom = paySources.cash.some(x => x.id === lastTransfer.from) ? lastTransfer.from : null;
+      confirmTo = paySources.cash.some(x => x.id === lastTransfer.to) ? lastTransfer.to : null;
+      renderConfirmTransfer();
+    }
+    document.getElementById("confirmDatetime").value = toLocalInputValue(Date.now());
+    document.getElementById("confirmDatetimeField").style.display = "none";
     document.getElementById("confirmGenreField").style.display = "";
     document.getElementById("confirmOtherField").style.display = "none";
+    confirmAdvance = false;
+    document.getElementById("confirmAdvanceDesc").value = "";
+    document.getElementById("confirmAdvanceChip").classList.remove("selected");
+    updateConfirmFieldVisibility();
     document.getElementById("confirmAmountDisplay").textContent = pendingAmount.toLocaleString("ja-JP");
     renderConfirmTypeChips();
     renderConfirmGenreChips();
@@ -1045,11 +1500,58 @@
     confirmOverlay.classList.add("active");
   });
 
+  function commitNonExpense(){
+    const t = new Date(document.getElementById("confirmDatetime").value).getTime();
+    const entry = {
+      id: genId(),
+      amount: pendingAmount,
+      ts: isNaN(t) ? Date.now() : t,
+      kind: confirmKind
+    };
+    if(confirmKind === "income"){
+      entry.incomeDescription = document.getElementById("confirmIncomeDesc").value.trim() || "収入";
+      const to = confirmIncomeTo ? getSource(confirmIncomeTo) : null;
+      if(to){ entry.toSourceId = to.id; entry.toSourceName = to.name; }
+      lastIncomeTo = to ? to.id : null;
+    } else {
+      const from = confirmFrom ? getSource(confirmFrom) : null;
+      const to = confirmTo ? getSource(confirmTo) : null;
+      const note = document.getElementById("confirmTransferNote");
+      if(!from || !to || from.id === to.id){
+        note.textContent = paySources.cash.length < 2
+          ? "現金の支払い元を2つ以上登録してください（設定タブ → ウォレット）"
+          : "移動元と移動先を別々に選んでください";
+        note.style.display = "";
+        return;
+      }
+      entry.fromSourceId = from.id; entry.fromSourceName = from.name;
+      entry.toSourceId = to.id; entry.toSourceName = to.name;
+      lastTransfer = { from: from.id, to: to.id };
+    }
+    entries.push(entry);
+    saveEntries();
+    pendingForeign = null;
+    confirmOverlay.classList.remove("active");
+    saveBtn.classList.add("stamped");
+    if(navigator.vibrate) { try{ navigator.vibrate(12); }catch(e){} }
+    setTimeout(()=> saveBtn.classList.remove("stamped"), 340);
+    currentAmountStr = "";
+    setInputMode("expense");
+    renderAmount();
+    renderUndoLine();
+    renderAnalysisView();
+    showSavedPopup(entry);
+  }
+
   function commitPendingEntry(){
+    if(confirmKind !== "expense"){ commitNonExpense(); return; }
     const entry = {
       id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
       amount: pendingAmount,
-      ts: Date.now(),
+      ts: (function(){
+        const t = new Date(document.getElementById("confirmDatetime").value).getTime();
+        return isNaN(t) ? Date.now() : t;
+      })(),
       expenseType: confirmSelectedType,
       paymentMethod: confirmSelectedPayment || null
     };
@@ -1063,11 +1565,25 @@
       entry.genreId = confirmSelectedGenreId || null;
       lastGenreId = entry.genreId;
     }
+    if(confirmAdvance){
+      entry.expenseType = "living";
+      entry.genreId = null;
+      delete entry.otherDescription;
+      delete entry.color;
+      entry.advance = true;
+      entry.advanceDesc = document.getElementById("confirmAdvanceDesc").value.trim() || "立替";
+    }
     if(pendingForeign !== null){
       entry.foreignAmount = pendingForeign;
       entry.foreignCurrency = travelCurrency;
       entry.fxRate = travelRate;
     }
+    const chosenSrc = confirmSelectedSource ? getSource(confirmSelectedSource) : null;
+    if(chosenSrc && entry.paymentMethod){
+      entry.paymentSourceId = chosenSrc.id;
+      entry.paymentSourceName = chosenSrc.name;
+    }
+    if(entry.paymentMethod) lastPaySource[entry.paymentMethod] = chosenSrc ? chosenSrc.id : null;
     entries.push(entry);
     lastPaymentMethod = entry.paymentMethod;
     saveEntries();
@@ -1086,7 +1602,29 @@
   }
 
   let savedPopupTimer = null;
+  function showSavedPopupOther(entry){
+    document.getElementById("savedAmountDisplay").textContent = entry.amount.toLocaleString("ja-JP");
+    document.getElementById("savedFxNote").style.display = "none";
+    const rows = [];
+    if(entry.kind === "income" || entry.kind === "reimburse"){
+      const isRe = entry.kind === "reimburse";
+      rows.push({ k: "区分", v: isRe ? "立替の精算" : "収入" });
+      rows.push({ k: "内容", v: escapeHtml(entry.incomeDescription || (isRe ? "立替の精算" : "収入")) });
+      rows.push({ k: "入金先", v: escapeHtml(srcLabel(entry.toSourceId, entry.toSourceName) || "指定なし") });
+    } else {
+      rows.push({ k: "区分", v: "現金の移動" });
+      rows.push({ k: "移動元", v: escapeHtml(srcLabel(entry.fromSourceId, entry.fromSourceName)) });
+      rows.push({ k: "移動先", v: escapeHtml(srcLabel(entry.toSourceId, entry.toSourceName)) });
+    }
+    document.getElementById("savedDetails").innerHTML = rows.map(r=>
+      '<div class="saved-row"><span class="k">' + r.k + '</span><span class="v">' + r.v + '</span></div>'
+    ).join('');
+    savedOverlay.classList.add("active");
+    clearTimeout(savedPopupTimer);
+    savedPopupTimer = setTimeout(closeSavedPopup, 2200);
+  }
   function showSavedPopup(entry){
+    if(!isExpense(entry)){ showSavedPopupOther(entry); return; }
     const isOther = entry.expenseType === "other";
     const genre = (!isOther && entry.genreId) ? getGenre(entry.genreId) : null;
     document.getElementById("savedAmountDisplay").textContent = entry.amount.toLocaleString("ja-JP");
@@ -1112,7 +1650,7 @@
       });
     }
     rows.push({ k: "区分", v: entry.expenseType === "other" ? "その他" : "生活費" });
-    rows.push({ k: "支払い方法", v: entry.paymentMethod ? paymentLabel(entry.paymentMethod) : "-" });
+    rows.push({ k: "支払い方法", v: paymentText(entry) || "-" });
     document.getElementById("savedDetails").innerHTML = rows.map(r=>
       '<div class="saved-row"><span class="k">' + r.k + '</span><span class="v">' + r.v + '</span></div>'
     ).join('');
@@ -1132,7 +1670,7 @@
     undoLine.innerHTML = formatYen(last.amount) + "を保存しました " +
       '<button id="undoBtn">取り消す</button>';
     document.getElementById("undoBtn").addEventListener("click", ()=>{
-      entries = entries.filter(e => e.id !== last.id);
+      removeEntryById(last.id);
       saveEntries();
       renderUndoLine();
       renderAnalysisView();
@@ -1166,16 +1704,40 @@
     const currentMonthAll = entries.filter(e => isCurrentMonth(e.ts));
     const pastAll = entries.filter(e => !isCurrentMonth(e.ts));
 
-    const monthEntries = currentMonthAll.filter(e => recordShowTotal || isLivingEntry(e));
-    const total = monthEntries.reduce((s,e)=> s + e.amount, 0);
+    const monthEntries = currentMonthAll.filter(e => !isExpense(e) || recordShowTotal || isLivingEntry(e));
+    const monthExpenses = monthEntries.filter(isRealExpense);
+    const monthIncome = monthEntries.filter(e => e.kind === "income").reduce((s,e)=> s + e.amount, 0);
+    const total = monthExpenses.reduce((s,e)=> s + e.amount, 0);
     const totalLabel = recordShowTotal ? "今月の総額" : "今月の生活費合計";
 
     let html = '<div class="total-card"><span class="label">' + totalLabel + '</span>' +
-      '<span><span class="num">' + formatYen(total) + '</span><span class="count">（' + monthEntries.length + '件）</span></span></div>';
+      '<span><span class="num">' + formatYen(total) + '</span><span class="count">（' + monthExpenses.length + '件）</span></span></div>';
+    if(monthIncome > 0) html += '<div class="income-line">今月の収入 +' + formatYen(monthIncome) + '</div>';
 
     function buildEntryRow(e, showFullDate){
+      if(!isExpense(e)){
+        const dd = new Date(e.ts);
+        const tt = showFullDate ? (dd.getMonth()+1) + "/" + dd.getDate() + " " + formatTime(e.ts) : formatTime(e.ts);
+        let dot, label, amt, cls;
+        if(e.kind === "income" || e.kind === "reimburse"){
+          dot = "#8FD9C4"; cls = " entry-income"; amt = "+" + formatYen(e.amount);
+          const to = srcLabel(e.toSourceId, e.toSourceName);
+          label = escapeHtml(e.incomeDescription || (e.kind === "reimburse" ? "立替の精算" : "収入")) + (to ? ' ・ ' + escapeHtml(to) : '');
+        } else {
+          dot = "#B497D6"; cls = " entry-transfer"; amt = formatYen(e.amount);
+          label = '移動 ' + escapeHtml(srcLabel(e.fromSourceId, e.fromSourceName)) + ' → ' + escapeHtml(srcLabel(e.toSourceId, e.toSourceName));
+        }
+        return '<div class="entry-row' + cls + '" data-id="' + e.id + '">' +
+          '<span class="entry-left"><span class="genre-dot" style="background:' + dot + '"></span>' +
+          '<span class="entry-time">' + tt + '</span>' +
+          '<span class="entry-genre">' + label + '</span></span>' +
+          '<span class="entry-amount">' + amt + '</span></div>';
+      }
       let dotColor, genreLabel;
-      if(e.expenseType === "other"){
+      if(e.advance){
+        dotColor = "#9AA5B1";
+        genreLabel = escapeHtml("立替 " + (e.advanceDesc || ""));
+      } else if(e.expenseType === "other"){
         dotColor = e.color || OTHER_COLOR_PALETTE[0];
         genreLabel = e.otherDescription || "その他";
       } else {
@@ -1183,16 +1745,20 @@
         dotColor = genre ? genre.color : "rgba(91,71,87,0.25)";
         genreLabel = genre ? genre.name : "未分類";
       }
-      const payLabel = e.paymentMethod ? paymentLabel(e.paymentMethod) : "";
+      const payLabel = paymentText(e);
       const isTravel = !!e.foreignCurrency;
       const fxLabel = isTravel ? (e.foreignCurrency + " " + e.foreignAmount.toLocaleString("ja-JP",{maximumFractionDigits:2})) : "";
-      const subLabel = [fxLabel, payLabel].filter(Boolean).join(" ・ ");
+      const advStatus = e.advance ? (e.advanceSettledBy ? "精算済" : "未精算") : "";
+      const needCheck = e.paymentMethod === "card" && !e.cardChecked;
+      const subLabel = [fxLabel, payLabel, advStatus, needCheck ? "未確認" : ""].filter(Boolean).join(" ・ ");
       const timeText = showFullDate ?
         (new Date(e.ts).getMonth()+1) + "/" + new Date(e.ts).getDate() + " " + formatTime(e.ts) :
         formatTime(e.ts);
       const travelBadge = isTravel ? '<span class="travel-badge" title="海外利用">🌏</span>' : '';
-      return '<div class="entry-row' + (isTravel ? ' entry-row-travel' : '') + '" data-id="' + e.id + '">' +
-        '<span class="entry-left"><span class="genre-dot" style="background:' + dotColor + '"></span>' +
+      return '<div class="entry-row' + (isTravel ? ' entry-row-travel' : '') + (e.advance ? ' entry-advance' : '') + (needCheck ? ' entry-unchecked' : '') + '" data-id="' + e.id + '">' +
+        '<span class="entry-left">' +
+        (needCheck ? '<button type="button" class="chk-btn" data-chk="' + e.id + '" aria-label="明細と照合済みにする"></button>' : '') +
+        '<span class="genre-dot" style="background:' + dotColor + '"></span>' +
         travelBadge +
         '<span class="entry-time">' + timeText + '</span>' +
         '<span class="entry-genre">' + genreLabel + (subLabel ? ' ・ ' + subLabel : '') + '</span></span>' +
@@ -1212,7 +1778,7 @@
       for(let day = now.getDate(); day >= 1; day--){
         const g = groupsByDay[day];
         if(g){
-          const dayTotal = g.items.reduce((s,e)=> s + e.amount, 0);
+          const dayTotal = g.items.filter(isRealExpense).reduce((s,e)=> s + e.amount, 0);
           html += '<div class="date-group"><p class="date-heading">' + g.label +
             '<span class="day-total">' + formatYen(dayTotal) + '</span></p>';
           g.items.forEach(e=>{ html += buildEntryRow(e, false); });
@@ -1260,6 +1826,16 @@
     recordView.innerHTML = html;
     recordView.querySelectorAll(".entry-row").forEach(row=>{
       row.addEventListener("click", ()=> openEditModal(row.dataset.id));
+    });
+    recordView.querySelectorAll(".chk-btn").forEach(b=>{
+      b.addEventListener("click", (ev)=>{
+        ev.stopPropagation();
+        const en = entries.find(x => x.id === b.dataset.chk);
+        if(!en) return;
+        en.cardChecked = true;
+        saveEntries();
+        renderRecordView();
+      });
     });
     const pastToggle = document.getElementById("pastToggle");
     if(pastToggle){
@@ -1325,7 +1901,28 @@
     editPaymentChips.querySelectorAll(".chip[data-payment]").forEach(chip=>{
       chip.addEventListener("click", ()=>{
         editingSelectedPayment = chip.dataset.payment;
+        if(!(paySources[editingSelectedPayment] || []).some(x => x.id === editingSelectedSource)) editingSelectedSource = null;
         renderEditPaymentChips();
+      });
+    });
+    renderEditSourceChips();
+    document.getElementById("editCheckField").style.display = editingSelectedPayment === "card" ? "" : "none";
+  }
+  document.getElementById("editCheckChip").addEventListener("click", ()=>{
+    editingChecked = !editingChecked;
+    document.getElementById("editCheckChip").classList.toggle("selected", editingChecked);
+  });
+  function renderEditSourceChips(){
+    const list = paySources[editingSelectedPayment] || [];
+    const field = document.getElementById("editSourceField");
+    if(list.length === 0){ field.style.display = "none"; return; }
+    field.style.display = "";
+    const el = document.getElementById("editSourceChips");
+    el.innerHTML = buildSourceChipsHtml(list, editingSelectedSource);
+    el.querySelectorAll(".chip[data-source]").forEach(chip=>{
+      chip.addEventListener("click", ()=>{
+        editingSelectedSource = chip.dataset.source || null;
+        renderEditSourceChips();
       });
     });
   }
@@ -1352,8 +1949,40 @@
           }
           renderEditGenreChips();
         }
+        updateEditFieldVisibility();
         renderEditTypeChips();
       });
+    });
+  }
+
+  function updateEditFieldVisibility(){
+    const other = editingSelectedType === "other";
+    document.getElementById("editGenreField").style.display = (!editingAdvance && !other) ? "" : "none";
+    document.getElementById("editOtherField").style.display = (!editingAdvance && other) ? "" : "none";
+    document.getElementById("editTypeField").style.display = editingAdvance ? "none" : "";
+    document.getElementById("editAdvanceDescField").style.display = editingAdvance ? "" : "none";
+  }
+  document.getElementById("editAdvanceChip").addEventListener("click", ()=>{
+    editingAdvance = !editingAdvance;
+    document.getElementById("editAdvanceChip").classList.toggle("selected", editingAdvance);
+    updateEditFieldVisibility();
+  });
+  function renderEditIncome(){
+    renderPickChips("editIncomeSrcChips", paySources.cash, editIncomeTo, true, id=>{
+      editIncomeTo = id;
+      renderEditIncome();
+    });
+  }
+  function renderEditTransfer(){
+    renderPickChips("editFromChips", paySources.cash, editFrom, false, id=>{
+      editFrom = id;
+      if(editTo === id) editTo = null;
+      renderEditTransfer();
+    });
+    renderPickChips("editToChips", paySources.cash, editTo, false, id=>{
+      editTo = id;
+      if(editFrom === id) editFrom = null;
+      renderEditTransfer();
     });
   }
 
@@ -1361,9 +1990,11 @@
     const entry = entries.find(e=> e.id === id);
     if(!entry) return;
     editingId = id;
+    editingKind = entryKind(entry);
     editingSelectedType = entry.expenseType === "other" ? "other" : "living";
     editingSelectedGenreId = entry.genreId || null;
     editingSelectedPayment = entry.paymentMethod || "cash";
+    editingSelectedSource = (entry.paymentSourceId && getSource(entry.paymentSourceId)) ? entry.paymentSourceId : null;
     const legacyOtherGenre = (entry.expenseType === "other" && entry.genreId) ? getGenre(entry.genreId) : null;
     editingOtherDesc = entry.otherDescription || (legacyOtherGenre ? legacyOtherGenre.name : "");
     editingOtherColor = entry.color || (legacyOtherGenre ? legacyOtherGenre.color : OTHER_COLOR_PALETTE[0]);
@@ -1375,6 +2006,24 @@
     renderEditPaymentChips();
     document.getElementById("editGenreField").style.display = editingSelectedType === "other" ? "none" : "";
     document.getElementById("editOtherField").style.display = editingSelectedType === "other" ? "" : "none";
+    document.getElementById("editExpenseFields").style.display = editingKind === "expense" ? "" : "none";
+    document.getElementById("editIncomeFields").style.display = (editingKind === "income" || editingKind === "reimburse") ? "" : "none";
+    editingChecked = !!entry.cardChecked;
+    document.getElementById("editCheckChip").classList.toggle("selected", editingChecked);
+    editingAdvance = !!entry.advance;
+    document.getElementById("editAdvanceDesc").value = entry.advanceDesc || "";
+    document.getElementById("editAdvanceChip").classList.toggle("selected", editingAdvance);
+    updateEditFieldVisibility();
+    document.getElementById("editTransferFields").style.display = editingKind === "transfer" ? "" : "none";
+    if(editingKind === "income" || editingKind === "reimburse"){
+      editIncomeTo = entry.toSourceId || null;
+      document.getElementById("editIncomeDesc").value = entry.incomeDescription || "";
+      renderEditIncome();
+    } else if(editingKind === "transfer"){
+      editFrom = entry.fromSourceId || null;
+      editTo = entry.toSourceId || null;
+      renderEditTransfer();
+    }
     overlay.classList.add("active");
   }
   function closeEditModal(){
@@ -1393,6 +2042,23 @@
     if(newAmount > 0) entry.amount = newAmount;
     const newTs = new Date(editDatetime.value).getTime();
     if(!isNaN(newTs)) entry.ts = newTs;
+    if(editingKind === "income" || editingKind === "reimburse"){
+      entry.incomeDescription = document.getElementById("editIncomeDesc").value.trim() || (editingKind === "reimburse" ? "立替の精算" : "収入");
+      const to = editIncomeTo ? getSource(editIncomeTo) : null;
+      if(to){ entry.toSourceId = to.id; entry.toSourceName = to.name; }
+      else if(!(editIncomeTo && editIncomeTo === entry.toSourceId)){ delete entry.toSourceId; delete entry.toSourceName; }
+      saveEntries(); closeEditModal(); renderRecordView(); renderAnalysisView(); renderUndoLine();
+      return;
+    }
+    if(editingKind === "transfer"){
+      const fromS = editFrom ? (getSource(editFrom) || { id: editFrom, name: entry.fromSourceName }) : null;
+      const toS = editTo ? (getSource(editTo) || { id: editTo, name: entry.toSourceName }) : null;
+      if(!fromS || !toS || fromS.id === toS.id) return;
+      entry.fromSourceId = fromS.id; entry.fromSourceName = fromS.name;
+      entry.toSourceId = toS.id; entry.toSourceName = toS.name;
+      saveEntries(); closeEditModal(); renderRecordView(); renderAnalysisView(); renderUndoLine();
+      return;
+    }
     entry.expenseType = editingSelectedType;
     if(editingSelectedType === "other"){
       entry.genreId = null;
@@ -1403,7 +2069,30 @@
       delete entry.otherDescription;
       delete entry.color;
     }
+    if(editingSelectedPayment === "card" && editingChecked) entry.cardChecked = true;
+    else delete entry.cardChecked;
+    if(editingAdvance){
+      entry.advance = true;
+      entry.advanceDesc = document.getElementById("editAdvanceDesc").value.trim() || "立替";
+      entry.expenseType = "living";
+      entry.genreId = null;
+      delete entry.otherDescription;
+      delete entry.color;
+    } else {
+      if(entry.advanceSettledBy) detachFromSettlement(entry);
+      delete entry.advance;
+      delete entry.advanceDesc;
+    }
+    const origSrcMissing = entry.paymentSourceId && !getSource(entry.paymentSourceId) && entry.paymentMethod === editingSelectedPayment;
     entry.paymentMethod = editingSelectedPayment || null;
+    const selSrc = editingSelectedSource ? getSource(editingSelectedSource) : null;
+    if(selSrc){
+      entry.paymentSourceId = selSrc.id;
+      entry.paymentSourceName = selSrc.name;
+    } else if(!origSrcMissing){
+      delete entry.paymentSourceId;
+      delete entry.paymentSourceName;
+    }
     saveEntries();
     closeEditModal();
     renderRecordView();
@@ -1413,7 +2102,7 @@
 
   document.getElementById("deleteBtn").addEventListener("click", ()=>{
     if(!editingId) return;
-    entries = entries.filter(e=> e.id !== editingId);
+    removeEntryById(editingId);
     saveEntries();
     closeEditModal();
     renderRecordView();
@@ -1444,6 +2133,7 @@
           }
           renderConfirmGenreChips();
         }
+        updateConfirmFieldVisibility();
         renderConfirmTypeChips();
       });
     });
@@ -1483,13 +2173,71 @@
     confirmPaymentChips.querySelectorAll(".chip[data-payment]").forEach(chip=>{
       chip.addEventListener("click", ()=>{
         confirmSelectedPayment = chip.dataset.payment;
+        confirmSelectedSource = defaultSourceFor(confirmSelectedPayment);
         renderConfirmPaymentChips();
       });
+    });
+    renderConfirmSourceChips();
+  }
+  function renderConfirmSourceChips(){
+    const list = paySources[confirmSelectedPayment] || [];
+    const field = document.getElementById("confirmSourceField");
+    if(list.length === 0){ field.style.display = "none"; return; }
+    field.style.display = "";
+    const el = document.getElementById("confirmSourceChips");
+    el.innerHTML = buildSourceChipsHtml(list, confirmSelectedSource);
+    el.querySelectorAll(".chip[data-source]").forEach(chip=>{
+      chip.addEventListener("click", ()=>{
+        confirmSelectedSource = chip.dataset.source || null;
+        renderConfirmSourceChips();
+      });
+    });
+  }
+  function updateConfirmFieldVisibility(){
+    const other = confirmSelectedType === "other";
+    document.getElementById("confirmGenreField").style.display = (!confirmAdvance && !other) ? "" : "none";
+    document.getElementById("confirmOtherField").style.display = (!confirmAdvance && other) ? "" : "none";
+    document.getElementById("confirmTypeField").style.display = confirmAdvance ? "none" : "";
+    document.getElementById("confirmAdvanceDescField").style.display = confirmAdvance ? "" : "none";
+  }
+  document.getElementById("confirmAdvanceChip").addEventListener("click", ()=>{
+    confirmAdvance = !confirmAdvance;
+    document.getElementById("confirmAdvanceChip").classList.toggle("selected", confirmAdvance);
+    updateConfirmFieldVisibility();
+  });
+  function renderConfirmIncome(){
+    renderPickChips("confirmIncomeSrcChips", paySources.cash, confirmIncomeTo, true, id=>{
+      confirmIncomeTo = id;
+      renderConfirmIncome();
+    });
+  }
+  function renderConfirmTransfer(){
+    const list = paySources.cash;
+    const note = document.getElementById("confirmTransferNote");
+    if(list.length < 2){
+      note.textContent = "現金の支払い元を2つ以上登録してください（設定タブ → ウォレット）";
+      note.style.display = "";
+    } else {
+      note.style.display = "none";
+    }
+    renderPickChips("confirmFromChips", list, confirmFrom, false, id=>{
+      confirmFrom = id;
+      if(confirmTo === id) confirmTo = null;
+      renderConfirmTransfer();
+    });
+    renderPickChips("confirmToChips", list, confirmTo, false, id=>{
+      confirmTo = id;
+      if(confirmFrom === id) confirmFrom = null;
+      renderConfirmTransfer();
     });
   }
   function closeConfirmModal(){
     confirmOverlay.classList.remove("active");
   }
+  document.getElementById("confirmDateBtn").addEventListener("click", ()=>{
+    const f = document.getElementById("confirmDatetimeField");
+    f.style.display = f.style.display === "none" ? "" : "none";
+  });
   document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirmModal);
   confirmOverlay.addEventListener("click", (e)=>{ if(e.target === confirmOverlay) closeConfirmModal(); });
   document.getElementById("confirmSaveBtn").addEventListener("click", commitPendingEntry);
@@ -1508,8 +2256,10 @@
 
   function updateTravelUI(){
     travelModeToggle.checked = travelActive;
-    travelSettingsBtn.style.display = travelActive ? "" : "none";
-    document.getElementById("mainAmountLabel").textContent = travelActive ? "金額（" + (travelCurrency || "外貨") + "）" : "金額";
+    document.getElementById("travelBar").style.display = travelActive ? "" : "none";
+    document.getElementById("travelBarText").textContent = "🌏 " + (travelCurrency || "外貨") + " ・ 1" + (travelCurrency || "") + " = ¥" + travelRate;
+    renderSettingsView();
+    refreshAmountLabel();
     document.getElementById("mainYenMark").textContent = travelActive ? (travelCurrency || "") : "¥";
     document.getElementById("doubleZeroKey").textContent = travelActive ? "." : "00";
     currentAmountStr = "";
@@ -1537,7 +2287,9 @@
     });
   }
 
-  function openTravelModal(){
+  let travelFromSettings = false;
+  function openTravelModal(fromSettings){
+    travelFromSettings = fromSettings === true;
     travelCurrencyInput.value = travelCurrency;
     travelRateInput.value = travelRate > 0 ? travelRate : "";
     renderTravelHistoryChips();
@@ -1572,11 +2324,12 @@
     if(!cur || !(rate > 0)) return;
     travelCurrency = cur;
     travelRate = rate;
-    travelActive = true;
+    if(!travelFromSettings) travelActive = true;
     saveTravelSettings();
     recordTravelHistory(cur, rate);
     travelOverlay.classList.remove("active");
     updateTravelUI();
+    renderSettingsView();
   });
 
   /* ---------- ジャンル管理モーダル ---------- */
@@ -1677,12 +2430,584 @@
   }
   function closeGenreModal(){
     genreOverlay.classList.remove("active");
+    renderSettingsView();
     if(overlay.classList.contains("active")) renderEditGenreChips();
     if(confirmOverlay.classList.contains("active")) renderConfirmGenreChips();
     renderAnalysisView();
   }
 
-  document.getElementById("manageGenresBtn").addEventListener("click", ()=> openGenreModal());
+  document.getElementById("setGenres").addEventListener("click", ()=> openGenreModal());
+  document.getElementById("setSources").addEventListener("click", openSourceModal);
+  document.getElementById("setTravel").addEventListener("click", ()=> openTravelModal(true));
+  function renderSettingsView(){
+    refreshBackupUI();
+    document.getElementById("setGenresSub").textContent = livingGenres.length + "件";
+    document.getElementById("setSourcesSub").textContent = "現金 " + paySources.cash.length + " ・ カード " + paySources.card.length;
+    document.getElementById("setTravelSub").textContent = travelCurrency && travelRate > 0
+      ? travelCurrency + " " + travelRate + (travelActive ? "（ON）" : "")
+      : "未設定";
+  }
+
+  /* ---------- 支払元タブ（現金残高・カード引落予定） ---------- */
+  const walletView = document.getElementById("walletView");
+  function yenSigned(n){ return n < 0 ? "-¥" + Math.abs(n).toLocaleString("ja-JP") : "¥" + n.toLocaleString("ja-JP"); }
+  function fmtMD(t){ const d = new Date(t); return (d.getMonth()+1) + "/" + d.getDate(); }
+  function cashBalanceOf(src){
+    if(typeof src.balance !== "number") return null;
+    let delta = 0;
+    entries.forEach(e=>{
+      if(e.ts < (src.balanceTs || 0)) return;
+      const k = entryKind(e);
+      if(k === "expense"){
+        if(e.paymentMethod === "cash" && e.paymentSourceId === src.id) delta -= e.amount;
+      } else {
+        if(e.toSourceId === src.id) delta += e.amount;
+        if(k === "transfer" && e.fromSourceId === src.id) delta -= e.amount;
+      }
+    });
+    return { balance: src.balance + delta, delta };
+  }
+  function cardCyclesOf(src){
+    const C = src.closeDay || 31, P = src.payDay || 27, off = src.payOffset || 1;
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const map = {};
+    entries.forEach(e=>{
+      if(e.paymentMethod !== "card" || e.paymentSourceId !== src.id) return;
+      const d = new Date(e.ts);
+      let y = d.getFullYear(), m = d.getMonth();
+      const dim = new Date(y, m + 1, 0).getDate();
+      if(d.getDate() > Math.min(C, dim)) m++;
+      const closeBase = new Date(y, m, 1);
+      const closeDate = new Date(closeBase.getFullYear(), closeBase.getMonth(), Math.min(C, new Date(closeBase.getFullYear(), closeBase.getMonth() + 1, 0).getDate()));
+      const pb = new Date(closeBase.getFullYear(), closeBase.getMonth() + off, 1);
+      const payDate = new Date(pb.getFullYear(), pb.getMonth(), Math.min(P, new Date(pb.getFullYear(), pb.getMonth() + 1, 0).getDate()));
+      const key = payDate.getTime();
+      if(!map[key]) map[key] = { pay: key, close: closeDate.getTime(), amount: 0 };
+      map[key].amount += e.amount;
+    });
+    return Object.keys(map).map(k => map[k]).filter(c => c.pay >= today).sort((a,b)=> a.pay - b.pay);
+  }
+  function pendingAdvances(){
+    return entries.filter(e => isExpense(e) && e.advance && !e.advanceSettledBy).sort((a,b)=> a.ts - b.ts);
+  }
+  function renderWalletView(){
+    let html = '';
+    const cashList = paySources.cash, cardList = paySources.card;
+    const pend = pendingAdvances();
+    if(pend.length){
+      const pt = pend.reduce((sm,e)=> sm + e.amount, 0);
+      const days = Math.max(0, Math.floor((Date.now() - pend[0].ts) / 86400000));
+      html += '<p class="wallet-section-title"><span>立替</span></p>' +
+        '<div class="wallet-card" id="advanceCard"><div class="w-head"><span class="w-name">未精算の立替 ' + pend.length + '件</span>' +
+        '<span class="w-num">' + formatYen(pt) + '</span></div>' +
+        '<div class="w-sub">最も古い立替は ' + days + '日前 ・ タップで精算</div></div>';
+    }
+    if(cashList.length === 0 && cardList.length === 0){
+      walletView.innerHTML = html + '<p class="wallet-empty">財布・銀行・カードがまだ登録されていません。設定タブの「ウォレット」から追加してください。</p>';
+      bindAdvanceCard();
+      return;
+    }
+    if(cashList.length){
+      let totalCash = 0, anySet = false;
+      let cards = '';
+      cashList.forEach(x=>{
+        const r = cashBalanceOf(x);
+        if(r){ totalCash += r.balance; anySet = true; }
+        cards += '<div class="wallet-card">' +
+          '<div class="w-head"><span class="w-name">' + escapeHtml(x.name) + '</span>' +
+          (r ? '<span class="w-num' + (r.balance < 0 ? ' neg' : '') + '">' + yenSigned(r.balance) + '</span>' : '<span class="w-sub" style="margin:0;">残高未設定</span>') + '</div>' +
+          '<div class="w-sub">' + (r ? '設定時 ' + formatYen(x.balance) + ' から ' + (r.delta >= 0 ? '+' + formatYen(r.delta) : yenSigned(r.delta)) + '' : '設定タブの「ウォレット」で残高を入力') + '</div></div>';
+      });
+      html += '<p class="wallet-section-title"><span>現金</span><span>' + (anySet ? '合計 ' + yenSigned(totalCash) : '') + '</span></p>' + cards;
+    }
+    if(cardList.length){
+      html += '<p class="wallet-section-title"><span>カード（引落予定）</span></p>';
+      cardList.forEach(x=>{
+        const cycles = cardCyclesOf(x);
+        const rule = cardRuleOf(x);
+        const todayT = new Date(); todayT.setHours(0,0,0,0);
+        let body = '';
+        if(cycles.length === 0){
+          body = '<div class="w-line next"><span>引落予定</span><span>なし</span></div>';
+        } else {
+          cycles.forEach((c,i)=>{
+            const status = c.close >= todayT.getTime() ? '利用中・' + fmtMD(c.close) + '締め' : fmtMD(c.close) + '締め確定';
+            body += '<div class="w-line' + (i === 0 ? ' next' : '') + '"><span>' + (i === 0 ? '次回 ' : '') + fmtMD(c.pay) + '引落 <span style="font-weight:400; opacity:.65;">(' + status + ')</span></span><span>' + formatYen(c.amount) + '</span></div>';
+          });
+        }
+        html += '<div class="wallet-card chk-card" data-chk-src="' + x.id + '"><div class="w-head"><span class="w-name">' + escapeHtml(x.name) + '</span>' + chkBadge(x.id) + '</div>' +
+          body + '<div class="w-sub">' + rule + ' ・ タップで明細チェック</div></div>';
+      });
+      html += noneCardHtml();
+    }
+    if(!cardList.length && cardEntriesFor("none").length){
+      html += '<p class="wallet-section-title"><span>カード</span></p>' + noneCardHtml();
+    }
+    walletView.innerHTML = html;
+    bindAdvanceCard();
+    walletView.querySelectorAll(".chk-card").forEach(c=>{
+      c.addEventListener("click", ()=> openChkModal(c.dataset.chkSrc));
+    });
+  }
+  function noneCardHtml(){
+    if(cardEntriesFor("none").length === 0) return '';
+    return '<div class="wallet-card chk-card" data-chk-src="none"><div class="w-head"><span class="w-name">カード（ウォレット未指定）</span>' + chkBadge("none") + '</div>' +
+      '<div class="w-sub">タップで明細チェック</div></div>';
+  }
+  function cardEntriesFor(id){
+    return entries.filter(e =>
+      isExpense(e) && e.paymentMethod === "card" &&
+      (id === "none" ? !(e.paymentSourceId && getSource(e.paymentSourceId)) : e.paymentSourceId === id));
+  }
+  function chkBadge(id){
+    const list = cardEntriesFor(id);
+    if(list.length === 0) return '';
+    const n = list.filter(e => !e.cardChecked).length;
+    return n > 0 ? '<span class="chk-badge">未確認 ' + n + '件</span>' : '<span class="chk-badge ok">✓ 確認済み</span>';
+  }
+  function entryTitle(e){
+    if(e.advance) return "立替 " + (e.advanceDesc || "");
+    if(e.expenseType === "other") return e.otherDescription || "その他";
+    const g = e.genreId ? getGenre(e.genreId) : null;
+    return g ? g.name : "未分類";
+  }
+  function chkGroups(id){
+    const src = id === "none" ? null : getSource(id);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const map = {};
+    cardEntriesFor(id).forEach(e=>{
+      const d = new Date(e.ts);
+      let key, title, upcoming = true;
+      if(src){
+        const C = src.closeDay || 31, P = src.payDay || 27, off = src.payOffset || 1;
+        let y = d.getFullYear(), m = d.getMonth();
+        if(d.getDate() > Math.min(C, new Date(y, m + 1, 0).getDate())) m++;
+        const cb = new Date(y, m, 1);
+        const close = new Date(cb.getFullYear(), cb.getMonth(), Math.min(C, new Date(cb.getFullYear(), cb.getMonth() + 1, 0).getDate()));
+        const pb = new Date(cb.getFullYear(), cb.getMonth() + off, 1);
+        const pay = new Date(pb.getFullYear(), pb.getMonth(), Math.min(P, new Date(pb.getFullYear(), pb.getMonth() + 1, 0).getDate()));
+        key = pay.getTime();
+        title = fmtMD(pay.getTime()) + "引落（" + fmtMD(close.getTime()) + "締め）";
+        upcoming = pay.getTime() >= today;
+      } else {
+        key = d.getFullYear() * 100 + d.getMonth();
+        title = (d.getMonth() + 1) + "月分";
+      }
+      if(!map[key]) map[key] = { key, title, upcoming, items: [] };
+      map[key].items.push(e);
+    });
+    return Object.keys(map).map(k => map[k]).sort((a,b)=> b.key - a.key);
+  }
+  let chkSrcId = null, chkShowAll = false;
+  function renderChkModal(){
+    const groups = chkGroups(chkSrcId);
+    let html = '';
+    groups.forEach(g=>{
+      const unchecked = g.items.filter(e => !e.cardChecked).length;
+      if(!chkShowAll && unchecked === 0 && !(g.upcoming && chkSrcId !== "none")) return;
+      const total = g.items.reduce((sm,e)=> sm + e.amount, 0);
+      const done = g.items.filter(e => e.cardChecked).reduce((sm,e)=> sm + e.amount, 0);
+      html += '<div class="chk-group-head"><span>' + escapeHtml(g.title) + '</span>' +
+        (unchecked > 0 ? '<button type="button" class="chk-all" data-key="' + g.key + '">すべて確認</button>' : '<span class="chip-ok" style="color:#3F9C85;">✓ 確認済み</span>') + '</div>' +
+        '<div class="chk-group-head" style="margin:0 0 4px;"><span class="g-sum">確認済 ' + formatYen(done) + ' / 合計 ' + formatYen(total) + '</span></div>';
+      g.items.sort((a,b)=> b.ts - a.ts).forEach(e=>{
+        const d = new Date(e.ts);
+        html += '<label class="settle-row"><input type="checkbox" data-id="' + e.id + '"' + (e.cardChecked ? ' checked' : '') + '>' +
+          '<span class="s-main">' + (d.getMonth()+1) + '/' + d.getDate() + ' ' + escapeHtml(entryTitle(e)) + '</span>' +
+          '<span class="s-amt">' + formatYen(e.amount) + '</span></label>';
+      });
+    });
+    document.getElementById("chkList").innerHTML = html || '<p class="wallet-empty">確認が必要な明細はありません。</p>';
+    document.querySelectorAll("#chkList input[data-id]").forEach(cb=>{
+      cb.addEventListener("change", ()=>{
+        const en = entries.find(x => x.id === cb.dataset.id);
+        if(!en) return;
+        if(cb.checked) en.cardChecked = true; else delete en.cardChecked;
+        saveEntries();
+        renderChkModal();
+      });
+    });
+    document.querySelectorAll("#chkList .chk-all").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const g = chkGroups(chkSrcId).find(x => String(x.key) === btn.dataset.key);
+        if(g){ g.items.forEach(e=>{ e.cardChecked = true; }); saveEntries(); renderChkModal(); }
+      });
+    });
+    document.getElementById("chkFilterUnchecked").classList.toggle("selected", !chkShowAll);
+    document.getElementById("chkFilterAll").classList.toggle("selected", chkShowAll);
+  }
+  function openChkModal(id){
+    chkSrcId = id;
+    chkShowAll = false;
+    const src = id === "none" ? null : getSource(id);
+    document.getElementById("chkTitle").textContent = (src ? src.name : "カード（ウォレット未指定）") + " の明細チェック";
+    renderChkModal();
+    document.getElementById("chkOverlay").classList.add("active");
+  }
+  function closeChkModal(){
+    document.getElementById("chkOverlay").classList.remove("active");
+    renderWalletView();
+    renderRecordView();
+  }
+  document.getElementById("chkCloseBtn").addEventListener("click", closeChkModal);
+  document.getElementById("chkOverlay").addEventListener("click", (e)=>{ if(e.target.id === "chkOverlay") closeChkModal(); });
+  document.getElementById("chkFilterUnchecked").addEventListener("click", ()=>{ chkShowAll = false; renderChkModal(); });
+  document.getElementById("chkFilterAll").addEventListener("click", ()=>{ chkShowAll = true; renderChkModal(); });
+  function cardRuleOf(x){
+    const C = x.closeDay || 31, P = x.payDay || 27, off = x.payOffset || 1;
+    return (C >= 31 ? '末日' : C + '日') + '締め・' + (off === 2 ? '翌々月' : '翌月') + P + '日引落';
+  }
+
+  function bindAdvanceCard(){
+    const c = document.getElementById("advanceCard");
+    if(c) c.addEventListener("click", openSettleModal);
+  }
+  const settleOverlay = document.getElementById("settleOverlay");
+  let settleTo = null, settleChecked = new Set(), settleTouched = false;
+  function settleSum(){
+    return pendingAdvances().reduce((sm,e)=> settleChecked.has(e.id) ? sm + e.amount : sm, 0);
+  }
+  function renderSettleModal(){
+    const list = pendingAdvances();
+    document.getElementById("settleList").innerHTML = list.map(e=>{
+      const d = new Date(e.ts);
+      return '<label class="settle-row"><input type="checkbox" data-id="' + e.id + '"' + (settleChecked.has(e.id) ? ' checked' : '') + '>' +
+        '<span class="s-main">' + (d.getMonth()+1) + '/' + d.getDate() + ' ' + escapeHtml(e.advanceDesc || "立替") + '</span>' +
+        '<span class="s-amt">' + formatYen(e.amount) + '</span></label>';
+    }).join('');
+    document.querySelectorAll("#settleList input[data-id]").forEach(cb=>{
+      cb.addEventListener("change", ()=>{
+        if(cb.checked) settleChecked.add(cb.dataset.id); else settleChecked.delete(cb.dataset.id);
+        if(!settleTouched) document.getElementById("settleAmount").value = settleSum();
+      });
+    });
+    renderPickChips("settleToChips", paySources.cash, settleTo, true, id=>{ settleTo = id; renderSettleModal(); });
+  }
+  function openSettleModal(){
+    const list = pendingAdvances();
+    if(list.length === 0) return;
+    settleChecked = new Set(list.map(e => e.id));
+    settleTouched = false;
+    settleTo = paySources.cash.some(x => x.id === lastIncomeTo) ? lastIncomeTo : null;
+    document.getElementById("settleAmount").value = settleSum();
+    document.getElementById("settleDatetime").value = toLocalInputValue(Date.now());
+    renderSettleModal();
+    settleOverlay.classList.add("active");
+  }
+  function closeSettleModal(){ settleOverlay.classList.remove("active"); }
+  document.getElementById("settleAmount").addEventListener("input", ()=>{ settleTouched = true; });
+  document.getElementById("settleCancelBtn").addEventListener("click", closeSettleModal);
+  settleOverlay.addEventListener("click", (e)=>{ if(e.target === settleOverlay) closeSettleModal(); });
+  document.getElementById("settleSaveBtn").addEventListener("click", ()=>{
+    const ids = pendingAdvances().filter(e => settleChecked.has(e.id)).map(e => e.id);
+    const amount = parseInt(document.getElementById("settleAmount").value, 10);
+    if(ids.length === 0 || !(amount > 0)) return;
+    const t = new Date(document.getElementById("settleDatetime").value).getTime();
+    const entry = { id: genId(), kind: "reimburse", amount, ts: isNaN(t) ? Date.now() : t, incomeDescription: "立替の精算", itemIds: ids };
+    const to = settleTo ? getSource(settleTo) : null;
+    if(to){ entry.toSourceId = to.id; entry.toSourceName = to.name; }
+    lastIncomeTo = to ? to.id : lastIncomeTo;
+    entries.push(entry);
+    entries.forEach(e=>{ if(ids.indexOf(e.id) >= 0) e.advanceSettledBy = entry.id; });
+    saveEntries();
+    closeSettleModal();
+    renderWalletView();
+    renderUndoLine();
+    showSavedPopup(entry);
+  });
+
+  const srcEditOverlay = document.getElementById("srcEditOverlay");
+  const srcEditClose = document.getElementById("srcEditClose");
+  const srcEditPayDay = document.getElementById("srcEditPayDay");
+  let srcEditingId = null;
+  (function(){
+    let c = '';
+    for(let i = 1; i <= 28; i++) c += '<option value="' + i + '">' + i + '日</option>';
+    c += '<option value="31">末日</option>';
+    srcEditClose.innerHTML = c;
+    let p = '';
+    for(let i = 1; i <= 31; i++) p += '<option value="' + i + '">' + i + '日</option>';
+    srcEditPayDay.innerHTML = p;
+  })();
+  function openSrcEdit(id){
+    const x = getSource(id);
+    if(!x) return;
+    srcEditingId = id;
+    const isCard = paySources.card.some(c => c.id === id);
+    document.getElementById("srcEditTitle").textContent = x.name + (isCard ? " の締め・引落" : " の残高");
+    document.getElementById("srcEditCashField").style.display = isCard ? "none" : "";
+    document.getElementById("srcEditCardField").style.display = isCard ? "" : "none";
+    if(isCard){
+      srcEditClose.value = String(x.closeDay || 31);
+      document.getElementById("srcEditOffset").value = String(x.payOffset || 1);
+      srcEditPayDay.value = String(x.payDay || 27);
+    } else {
+      const r = cashBalanceOf(x);
+      document.getElementById("srcEditBalance").value = r ? r.balance : "";
+    }
+    srcEditOverlay.classList.add("active");
+  }
+  function closeSrcEdit(){ srcEditOverlay.classList.remove("active"); srcEditingId = null; }
+  document.getElementById("srcEditCancelBtn").addEventListener("click", closeSrcEdit);
+  srcEditOverlay.addEventListener("click", (e)=>{ if(e.target === srcEditOverlay) closeSrcEdit(); });
+  document.getElementById("srcEditSaveBtn").addEventListener("click", ()=>{
+    const x = srcEditingId ? getSource(srcEditingId) : null;
+    if(!x) return;
+    const isCard = paySources.card.some(c => c.id === x.id);
+    if(isCard){
+      x.closeDay = parseInt(srcEditClose.value, 10) || 31;
+      x.payOffset = parseInt(document.getElementById("srcEditOffset").value, 10) || 1;
+      x.payDay = parseInt(srcEditPayDay.value, 10) || 27;
+    } else {
+      const v = parseInt(document.getElementById("srcEditBalance").value, 10);
+      if(isNaN(v)) return;
+      x.balance = v;
+      x.balanceTs = Date.now();
+    }
+    savePaySources();
+    closeSrcEdit();
+    renderWalletView();
+    if(sourceOverlay.classList.contains("active")) renderSourceList();
+  });
+
+  /* ---------- バックアップ（書き出し・読み込み） ---------- */
+  const BACKUP_KEYS = [STORAGE_KEY, GENRE_KEY, OTHER_GENRE_KEY, TRAVEL_KEY, TRAVEL_HISTORY_KEY, SOURCES_KEY];
+  const BACKUP_WARN_DAYS = 14;
+  function showToast(msg){
+    const old = document.getElementById("toast");
+    if(old) old.remove();
+    const t = document.createElement("div");
+    t.id = "toast";
+    t.className = "toast";
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(()=>{ if(t.parentNode) t.remove(); }, 4200);
+  }
+  function backupOverdue(){
+    if(entries.length === 0) return false;
+    const ref = lastExportTs || Math.min.apply(null, entries.map(e => e.ts));
+    return (Date.now() - ref) > BACKUP_WARN_DAYS * 86400000;
+  }
+  function refreshBackupUI(){
+    const sub = document.getElementById("setExportSub");
+    if(!sub) return;
+    const overdue = backupOverdue();
+    if(lastExportTs){
+      const d = new Date(lastExportTs);
+      sub.textContent = "最後: " + (d.getMonth()+1) + "/" + d.getDate();
+    } else {
+      sub.textContent = "まだ書き出していません";
+    }
+    sub.classList.toggle("warn", overdue);
+    const settingsTab = document.querySelector('.tab[data-view="settings"]');
+    if(settingsTab) settingsTab.classList.toggle("alert", overdue);
+  }
+  function markExported(){
+    lastExportTs = Date.now();
+    try{ localStorage.setItem(LAST_EXPORT_KEY, String(lastExportTs)); }catch(e){}
+    refreshBackupUI();
+  }
+  function buildBackupJson(){
+    const data = {};
+    BACKUP_KEYS.forEach(k=>{
+      try{
+        const raw = localStorage.getItem(k);
+        if(raw !== null) data[k] = JSON.parse(raw);
+      }catch(e){}
+    });
+    return JSON.stringify({ app: "penny-pincher", version: 1, exportedAt: new Date().toISOString(), data: data });
+  }
+  function backupFileName(){
+    const d = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    return "penny-pincher-" + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + ".json";
+  }
+  function downloadText(name, text){
+    const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=> URL.revokeObjectURL(url), 2000);
+  }
+  async function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  }
+  async function exportBackup(){
+    const json = buildBackupJson();
+    const name = backupFileName();
+    try{
+      const file = new File([json], name, { type: "application/json" });
+      if(navigator.canShare && navigator.canShare({ files: [file] })){
+        await navigator.share({ files: [file], title: "Penny Pincher バックアップ" });
+        markExported();
+        showToast("書き出しました");
+        return;
+      }
+    }catch(e){
+      if(e && e.name === "AbortError") return;
+    }
+    try{
+      await copyText(json);
+      markExported();
+      showToast("この端末では共有メニューが使えないため、データをコピーしました。メモアプリなどに貼り付けて保管してください");
+    }catch(e){
+      downloadText(name, json);
+      markExported();
+      showToast("ファイルをダウンロードしました");
+    }
+  }
+  async function copyBackup(){
+    try{
+      await copyText(buildBackupJson());
+      markExported();
+      showToast("コピーしました。メモアプリなどに貼り付けて保管してください");
+    }catch(e){
+      showToast("コピーできませんでした");
+    }
+  }
+  function applyBackupText(text){
+    let obj;
+    try{ obj = JSON.parse(text); }catch(e){ showToast("読み込めませんでした（バックアップのデータではありません）"); return; }
+    if(!obj || obj.app !== "penny-pincher" || !obj.data || typeof obj.data !== "object"){
+      showToast("読み込めませんでした（Penny Pincherのバックアップではありません）");
+      return;
+    }
+    const inEntries = obj.data[STORAGE_KEY];
+    if(inEntries !== undefined && !Array.isArray(inEntries)){
+      showToast("読み込めませんでした（記録のデータが壊れています）");
+      return;
+    }
+    const when = obj.exportedAt ? new Date(obj.exportedAt) : null;
+    const whenText = when && !isNaN(when) ? (when.getMonth()+1) + "/" + when.getDate() + " 書き出し・" : "";
+    const msg = "バックアップ（" + whenText + "記録" + (inEntries ? inEntries.length : 0) + "件）を読み込みます。\n" +
+      "今のデータ（記録" + entries.length + "件）は置き換えられます。よろしいですか？";
+    if(!confirm(msg)) return;
+    BACKUP_KEYS.forEach(k=>{
+      try{
+        if(obj.data[k] !== undefined) localStorage.setItem(k, JSON.stringify(obj.data[k]));
+        else localStorage.removeItem(k);
+      }catch(e){}
+    });
+    try{ localStorage.setItem(LAST_EXPORT_KEY, String(Date.now())); }catch(e){}
+    showToast("読み込みました");
+    setTimeout(()=>{ try{ location.reload(); }catch(e){} }, 700);
+  }
+  document.getElementById("setExport").addEventListener("click", exportBackup);
+  document.getElementById("setCopy").addEventListener("click", copyBackup);
+  document.getElementById("setImport").addEventListener("click", ()=> document.getElementById("importFile").click());
+  document.getElementById("importFile").addEventListener("change", (e)=>{
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    const r = new FileReader();
+    r.onload = ()=> applyBackupText(String(r.result));
+    r.onerror = ()=> showToast("ファイルを読み込めませんでした");
+    r.readAsText(f);
+    e.target.value = "";
+  });
+  document.getElementById("setImportClip").addEventListener("click", async ()=>{
+    try{
+      const text = await navigator.clipboard.readText();
+      applyBackupText(text);
+    }catch(e){
+      showToast("クリップボードを読み取れませんでした");
+    }
+  });
+  refreshBackupUI();
+
+  /* ---------- 支払い元管理モーダル ---------- */
+  const sourceOverlay = document.getElementById("sourceOverlay");
+  const sourceList = document.getElementById("sourceList");
+  const newSourceName = document.getElementById("newSourceName");
+  const sourceModalTabs = document.getElementById("sourceModalTabs");
+  let sourceModalType = "cash";
+
+  function srcMetaText(x){
+    if(sourceModalType === "card") return cardRuleOf(x);
+    const r = cashBalanceOf(x);
+    return r ? '残高 ' + yenSigned(r.balance) : '残高を設定';
+  }
+  function renderSourceList(){
+    newSourceName.placeholder = sourceModalType === "cash" ? "例: 財布、みずほ銀行" : "例: 楽天カード";
+    const list = paySources[sourceModalType];
+    if(list.length === 0){
+      sourceList.innerHTML = '<p style="font-size:13px; color:var(--ink-soft); padding:6px 0;">まだ登録がありません。</p>';
+      return;
+    }
+    sourceList.innerHTML = list.map(x =>
+      '<div class="genre-row"><div class="genre-row-main">' +
+        '<input type="text" value="' + escapeHtml(x.name) + '" data-id="' + x.id + '">' +
+        '<button type="button" class="genre-del" data-id="' + x.id + '">×</button>' +
+      '</div>' +
+      '<button type="button" class="src-meta" data-meta="' + x.id + '">' + srcMetaText(x) + ' ›</button>' +
+      '</div>'
+    ).join('');
+    sourceList.querySelectorAll(".src-meta").forEach(btn=>{
+      btn.addEventListener("click", ()=> openSrcEdit(btn.dataset.meta));
+    });
+    sourceList.querySelectorAll("input[data-id]").forEach(input=>{
+      input.addEventListener("change", ()=>{
+        const x = getSource(input.dataset.id);
+        if(x && input.value.trim()){
+          x.name = input.value.trim();
+          savePaySources();
+          renderRecordView();
+        } else if(x){
+          input.value = x.name;
+        }
+      });
+    });
+    sourceList.querySelectorAll(".genre-del").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        paySources[sourceModalType] = paySources[sourceModalType].filter(x => x.id !== btn.dataset.id);
+        savePaySources();
+        renderSourceList();
+        renderRecordView();
+      });
+    });
+  }
+  function openSourceModal(){
+    sourceModalType = "cash";
+    sourceModalTabs.querySelectorAll("button").forEach(b=> b.classList.toggle("active", b.dataset.type === sourceModalType));
+    newSourceName.value = "";
+    renderSourceList();
+    sourceOverlay.classList.add("active");
+  }
+  function closeSourceModal(){ sourceOverlay.classList.remove("active"); renderSettingsView(); }
+  function addSource(){
+    const name = newSourceName.value.trim();
+    if(!name) return;
+    paySources[sourceModalType].push({ id: genId(), name });
+    savePaySources();
+    newSourceName.value = "";
+    renderSourceList();
+  }
+  sourceModalTabs.querySelectorAll("button").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      sourceModalType = btn.dataset.type;
+      sourceModalTabs.querySelectorAll("button").forEach(b=> b.classList.toggle("active", b === btn));
+      newSourceName.value = "";
+      renderSourceList();
+    });
+  });
+  document.getElementById("closeSourceBtn").addEventListener("click", closeSourceModal);
+  document.getElementById("addSourceBtn").addEventListener("click", addSource);
+  newSourceName.addEventListener("keydown", (e)=>{ if(e.key === "Enter"){ e.preventDefault(); addSource(); } });
+  sourceOverlay.addEventListener("click", (e)=>{ if(e.target === sourceOverlay) closeSourceModal(); });
   document.getElementById("closeGenreBtn").addEventListener("click", closeGenreModal);
   genreOverlay.addEventListener("click", (e)=>{ if(e.target === genreOverlay) closeGenreModal(); });
 
@@ -1740,16 +3065,38 @@
   }
 
   function renderAnalysisView(){
-    const periodEntries = getPeriodEntries(currentPeriod).filter(e => showTotal || isLivingEntry(e));
+    const periodEntries = getPeriodEntries(currentPeriod).filter(isRealExpense).filter(e => showTotal || isLivingEntry(e));
     const total = periodEntries.reduce((s,e)=> s + e.amount, 0);
     const divisor = getDayDivisor(currentPeriod);
     const dailyAvg = divisor > 0 ? Math.round(total / divisor) : 0;
     const totalLabel = showTotal ? "総額" : "生活費 合計";
 
+    let prevAvgHtml = '';
+    if(currentPeriod === "month"){
+      const nowD = new Date();
+      const prevDays = nowD.getDate() - 1;
+      if(prevDays > 0){
+        const startOfToday = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate()).getTime();
+        const prevTotal = periodEntries.filter(e => e.ts < startOfToday).reduce((s,e)=> s + e.amount, 0);
+        prevAvgHtml = '<span class="sub">前日まで ' + formatYen(Math.round(prevTotal / prevDays)) + '</span>';
+      } else {
+        prevAvgHtml = '<span class="sub">前日まで -</span>';
+      }
+    }
+
     let html = '<div class="stat-row">' +
       '<div class="stat-card"><span class="label">' + totalLabel + '</span><span class="num">' + formatYen(total) + '</span></div>' +
-      '<div class="stat-card"><span class="label">1日平均</span><span class="num">' + formatYen(dailyAvg) + '</span></div>' +
+      '<div class="stat-card"><span class="label">1日平均</span><span class="num">' + formatYen(dailyAvg) + '</span>' + prevAvgHtml + '</div>' +
       '</div>';
+    const periodAll = getPeriodEntries(currentPeriod);
+    const incomeTotal = periodAll.filter(e => e.kind === "income").reduce((s,e)=> s + e.amount, 0);
+    if(incomeTotal > 0){
+      const expAllTotal = periodAll.filter(isRealExpense).reduce((s,e)=> s + e.amount, 0);
+      html += '<div class="stat-row">' +
+        '<div class="stat-card"><span class="label">収入</span><span class="num">' + formatYen(incomeTotal) + '</span></div>' +
+        '<div class="stat-card"><span class="label">収支（収入−総額）</span><span class="num">' + yenSigned(incomeTotal - expAllTotal) + '</span></div>' +
+        '</div>';
+    }
 
     if(periodEntries.length === 0){
       html += '<div class="empty-state" style="padding:30px 10px;">この期間の記録はまだありません。</div>';
